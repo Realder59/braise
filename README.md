@@ -28,7 +28,7 @@ what was checked.
 
 ## Run it
 
-You need a Mac and [uv](https://docs.astral.sh/uv/), which installs the right Python (3.13) and the libraries by itself.
+You need a Mac with Apple silicon (M1 or later) and [uv](https://docs.astral.sh/uv/), which installs the right Python (3.13) and the libraries by itself.
 From the project folder:
 
 ```bash
