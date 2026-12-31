@@ -39,7 +39,7 @@ To hear it straight away: File > Load « Premières braises », then the space b
 To build a standalone app in `dist/`:
 
 ```bash
-scripts/build_app.sh
+bash scripts/build_app.sh
 ```
 
 The app is not signed by Apple, so it is meant for the Mac that built it. Before you give a build to someone else, know that the
