@@ -1,0 +1,17 @@
+# Environnement et caches
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.DS_Store
+
+# Ce que les scripts fabriquent
+build/
+dist/
+
+# Le son : les .braise suffisent à recalculer les morceaux à l'identique
+*.wav
+*.m4a

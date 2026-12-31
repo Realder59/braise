@@ -1,0 +1,143 @@
+[project]
+name = "braise"
+version = "0.1.0"
+description = "Groovebox logicielle pour macOS : batteries modélisées, basse acid, synthé analogique virtuel"
+requires-python = ">=3.13,<3.14"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+readme = "README.md"
+dependencies = [
+    "numpy",
+    "numba",
+    "sounddevice",
+    "PySide6-Essentials",
+    "rtmidi2>=1.5.0",
+    "av>=19.1.0 ; sys_platform == 'win32'",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pyinstaller",
+    "pillow",
+    "ruff>=0.17.8",
+    "mypy>=2.5.0",
+    "bandit>=1.9.4",
+    "vulture>=2.16",
+    "coverage>=7.18.1",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.audit]
+# Acceptées tant qu'aucun correctif n'existe : dès qu'il y en a un, l'audit échoue et le réclame.
+ignore-until-fixed = [
+    "GHSA-rr9w-vmjp-9cg9",  # Pillow, ImageMath : ne sert qu'à dessiner l'icône pendant la fabrication, absent de l'appli
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["materiel: ouvre de vrais ports MIDI sur cet ordinateur ; lancé par `scripts/verify.py --tout`"]
+addopts = "-m 'not materiel'"
+
+# --- Relecture automatique : `uv run python scripts/verify.py` lance tout ce qui suit ---------------------------
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+extend-exclude = ["demos"]  # des partitions : leurs tableaux sont alignés à la main
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F",        # PEP 8 et erreurs franches
+    "I",                  # imports triés
+    "N",                  # noms (PEP 8)
+    "D",                  # docstrings (PEP 257)
+    "UP",                 # écriture à jour de la version de Python
+    "B", "A", "ARG",      # pièges connus, noms masqués, arguments inutiles
+    "C4", "SIM", "RET", "PIE", "PERF", "FURB", "RUF", "ISC",
+    "BLE", "TRY", "S",    # erreurs attrapées trop largement, sécurité (bandit)
+    "PTH", "DTZ",         # chemins et dates
+    "PLC", "PLE", "PLW",  # pylint, sauf ses seuils arbitraires
+    "PYI", "NPY", "C90",
+]
+ignore = [
+    "D105", "D107",          # `__len__` ou `__init__` disent déjà ce qu'ils font
+    "D2", "D4",              # la forme des docstrings : ici une phrase en français, parfois suivie d'un détail
+    "RUF001", "RUF002", "RUF003",  # la typographie française n'est pas une faute de frappe
+    "TRY003",                # nos erreurs portent le message montré à l'écran
+    "S603",                  # les programmes lancés sont fixes, jamais composés d'un texte extérieur
+    "S610",                  # règle de Django, sans objet
+    "PLW0108",               # `lambda: self.x.f()` lit self.x au moment du clic, pas à la construction : ce n'est pas pareil
+    "PYI024",                # numba lit très bien les namedtuple
+    "PLC0415",               # imports tardifs voulus : le son et Qt coûtent cher au démarrage
+]
+
+[tool.ruff.lint.flake8-comprehensions]
+allow-dict-calls-with-keyword-arguments = true  # les sons d'usine se lisent mieux ainsi
+
+[tool.ruff.lint.pycodestyle]
+max-line-length = 140  # la mise en forme vise 120 ; seuls les textes affichés à l'écran dépassent
+
+[tool.ruff.lint.mccabe]
+max-complexity = 13  # la longueur, elle, est bornée par scripts/longueurs.py
+
+[tool.ruff.lint.per-file-ignores]
+# Les grands tableaux partagés gardent la majuscule des formules, comme dans tout code numpy
+"braise/{dsp,engine,machines}.py" = ["N803", "N806"]
+# Le son validé doit ressortir au bit près : ces boucles compilées ne se découpent pas pour le style. Les machines
+# reçoivent toutes les mêmes arguments, même ceux dont elles n'ont pas l'usage
+"braise/{dsp,machines,bricks,loud}.py" = ["C901", "D102", "ARG001", "SIM108", "RUF046", "RUF059"]
+"braise/params.py" = ["E501", "D102"]  # des tableaux
+"braise/ui/*" = ["N802"]  # Qt impose ses noms : paintEvent, mousePressEvent...
+"tests/*" = ["D", "S101", "S311", "S604", "S607", "ARG", "N802", "N806", "PLW", "SLF", "C90"]
+"tests/conftest.py" = ["E402"]  # le dossier de Braise est détourné avant tout import
+"tests/test_midi_ports.py" = ["E402"]
+"scripts/*" = ["S607", "T20"]
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = false
+
+[tool.mypy]
+python_version = "3.13"
+files = ["braise"]
+check_untyped_defs = true
+disallow_untyped_defs = true  # chaque fonction dit ce qu'elle reçoit et ce qu'elle rend
+disallow_incomplete_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unreachable = true
+show_error_codes = true
+allow_redefinition = true  # la même lettre sert pour chaque bouton d'une rangée, quelle que soit sa sorte
+
+[[tool.mypy.overrides]]
+module = ["numba.*", "llvmlite.*", "rtmidi2.*", "sounddevice.*", "av.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# Numba déduit lui-même le type de chaque variable de ces fichiers, et refuse de compiler au moindre doute : c'est une
+# vérification plus stricte que celle-ci, que mypy ne sait pas suivre
+module = ["braise.dsp", "braise.machines", "braise.bricks", "braise.loud"]
+ignore_errors = true
+
+[tool.bandit]
+skips = ["B101", "B404", "B603", "B607", "B610"]
+
+[tool.vulture]
+paths = ["braise", "scripts", "tests"]
+min_confidence = 60
+ignore_names = [
+    "test_*", "*Event", "event", "eventFilter", "sizeHint", "focusNextPrevChild",  # appelés par pytest et par Qt
+    "_py_file", "from_function", "ensure_cache_path", "get_cache_path", "get_source_stamp", "get_disambiguator",  # par Numba
+    "no_silent_error", "library", "pytestmark", "itself",  # lus par pytest, ou gardés en vie exprès par un test
+    "writeable", "sample_rate", "restype", "argtypes",  # lus par NumPy, FFmpeg et ctypes
+    "H_LOW2", "M_IN", "GATED",  # des places qui tiennent leur rang dans une liste de numéros
+]
+
+[tool.coverage.run]
+branch = true
+source = ["braise"]
+# Le moteur est compilé par numba : la mesure ne voit pas ce qui s'y exécute. Ses tests jugent le son lui-même.
+omit = ["braise/dsp.py", "braise/bricks.py", "braise/machines.py", "braise/loud.py"]
