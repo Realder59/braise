@@ -1,0 +1,53 @@
+BRAISE POUR WINDOWS
+
+Il faut Windows 10 (version 1809 ou plus récente) ou Windows 11, en 64 bits,
+sur un PC à processeur Intel ou AMD.
+Rien d'autre à installer : Python, les bibliothèques et les composants
+Microsoft sont dans ce dossier. Pas besoin d'internet ni des droits
+d'administrateur.
+
+
+INSTALLER
+
+1. Clic droit sur Braise-Windows.zip, puis « Extraire tout ».
+2. Dans le dossier obtenu, double-clique sur « Installer Braise ».
+   Si Windows affiche « Windows a protégé votre ordinateur », clique sur
+   « Informations complémentaires », puis « Exécuter quand même » : le
+   message apparaît pour tout programme sans signature payante.
+3. L'installation essaie chaque partie de Braise et prépare le moteur audio.
+   Compte une à trois minutes ; les fois suivantes, Braise s'ouvre vite.
+
+Braise est alors dans le menu Démarrer et sur le bureau. Le dossier extrait
+et le fichier zip ne servent plus.
+
+
+SI QUELQUE CHOSE NE VA PAS
+
+L'installation note tout dans un fichier. Pour l'ouvrir, appuie sur
+Windows + R, puis colle :
+
+    %LOCALAPPDATA%\Braise
+
+- verification.txt : ce qui marche et ce qui ne marche pas sur ce PC
+- apercu_live.png et apercu_motif.png : la fenêtre telle qu'elle s'affiche
+- journal.txt : les erreurs, s'il y en a eu en jouant
+
+Le raccourci « Vérifier Braise » du menu Démarrer refait cet essai.
+
+
+BON À SAVOIR
+
+- Les raccourcis du Mac deviennent Ctrl au lieu de Cmd. Les touches qui jouent
+  restent à la même place.
+- Le son sort par la carte son choisie dans Windows ; le menu Audio en propose
+  d'autres. Un casque Bluetooth est toujours trop en retard pour jouer.
+- Sous Windows, un appareil MIDI n'obéit souvent qu'à un seul programme à la
+  fois : ferme les autres si Braise le dit occupé.
+- Tes morceaux du Mac s'ouvrent tels quels, sons importés compris.
+- Une nouvelle version s'installe par-dessus, sans toucher à ta musique.
+
+
+ENLEVER BRAISE
+
+Paramètres, Applications, Braise, Désinstaller. Tes sons gardés et ta dernière
+session restent dans %APPDATA%\Braise : efface ce dossier si tu n'en veux plus.
