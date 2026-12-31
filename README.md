@@ -1,6 +1,6 @@
 # Braise
 
-A software groovebox for macOS, written in Python. Eight modelled drum voices, two acid bass lines, two dual-oscillator
+A software groovebox for macOS (Apple Silicon Only), written in Python. Eight modelled drum voices, two acid bass lines, two dual-oscillator
 synths and sixteen sample pads, computed live, with a view made for playing on stage.
 
 *Braise* is French for *embers*. The interface comes in English, French and German.
