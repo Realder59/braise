@@ -5,6 +5,9 @@ synths and sixteen sample pads, computed live, with a view made for playing on s
 
 *Braise* is French for *embers*. The interface comes in English, French and German.
 
+**Braise is vibecoded:** an AI wrote the code. [How it was made and reviewed](#how-it-was-made-and-reviewed) says what that means and
+what was checked.
+
 ![The Live view](images/live.png)
 
 ## What it does
@@ -51,6 +54,34 @@ compiled engine inside it contains the path of your home folder, and so your acc
 - `scripts/build_windows.py` assembles a Windows installer, which has never been tried on a real PC.
 - MIDI has been tested with virtual ports, not with physical gear. Microphone and line input have not been tested with a real source.
 - The code, its comments and the full manual are in French. Issues are welcome in English or French.
+
+## How it was made and reviewed
+
+Braise is vibecoded. Its author described what they wanted, played it and judged the sound by ear; Claude, Anthropic's AI, wrote
+the code, the tests and the documentation.
+
+In December 2026, the code went through two reviews. **Both were done by the same AI that wrote it.** They are not independent audits,
+and Braise claims no certification or conformity.
+
+**Code quality**, reviewed against:
+
+- [PEP 8](https://peps.python.org/pep-0008/) for style, [PEP 257](https://peps.python.org/pep-0257/) for docstrings (their presence,
+  not their layout) and [PEP 484](https://peps.python.org/pep-0484/) for types;
+- [Google's code review guide](https://google.github.io/eng-practices/review/reviewer/looking-for.html) for design, behaviour,
+  complexity, tests, names and comments;
+- the [Scientific Python development guide](https://learn.scientific-python.org/development/guides/style/) for the numerical code.
+
+The compiled audio engine is exempt from the type, length and complexity limits: splitting it could change the sound.
+
+**Security**, reviewed against:
+
+- the [OpenSSF Secure Coding Guide for Python](https://best.openssf.org/Secure-Coding-Guide-for-Python/) for the code;
+- the [NIST SSDF 1.1 (SP 800-218)](https://csrc.nist.gov/pubs/sp/800/218/final) as a reading grid for the way it is built and maintained.
+
+There has been no penetration test. The [security notes](SECURITY.md) list the known risks, the protections and what remains.
+
+The automated part of both reviews (ruff, mypy, bandit, vulture, the tests, and a search for known flaws in the libraries) runs again
+with one command, given under [Contributing](#contributing).
 
 ## Documentation
 
