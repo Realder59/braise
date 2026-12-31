@@ -1,7 +1,7 @@
 # Security
 
-**Reporting a problem.** Please use "Report a vulnerability" in the repository's Security tab rather than a public issue. Braise is a
-one-person project: there is no guaranteed delay, and only the latest version is fixed.
+**Reporting a problem.** Please open an issue. Issues are public, so describe the problem without giving a ready-made way to exploit
+it. Braise is a one-person project: there is no guaranteed delay, and only the latest version is fixed.
 
 **In short.** Braise has no account, no password and no server. On a Mac it opens no network port, and it sends nothing by itself. The
 details below are in French.
